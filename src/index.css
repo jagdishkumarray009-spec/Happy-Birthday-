@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #12061f;
+  --bg-plum: #210a33;
+  --bg-wine: #320e3d;
+  --rose-gold: #f0b7ad;
+  --champagne: #f6d58e;
+  --blush: #f472b6;
+  --pearl: #fdf6fa;
+  --muted-pearl: #dcc7dc;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-deep);
+    color: var(--pearl);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(236, 72, 153, 0.22), transparent 42%),
+      radial-gradient(circle at 82% 18%, rgba(168, 85, 247, 0.24), transparent 45%),
+      radial-gradient(circle at 50% 88%, rgba(245, 198, 120, 0.14), transparent 48%),
+      linear-gradient(160deg, #11061d 0%, #240b36 45%, #371042 78%, #150724 100%);
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+.font-sans-body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.luxury-gradient-text {
+  background: linear-gradient(
+    115deg,
+    #fff7e6 0%,
+    #f9d690 28%,
+    #f7a9c4 56%,
+    #ffe6c2 80%,
+    #f9d690 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s linear infinite;
+}
+
+.title-3d {
+  filter:
+    drop-shadow(0 2px 0 rgba(120, 28, 86, 0.92))
+    drop-shadow(0 4px 0 rgba(78, 16, 62, 0.85))
+    drop-shadow(0 12px 28px rgba(244, 114, 182, 0.42))
+    drop-shadow(0 0 26px rgba(246, 213, 142, 0.25));
+}
+
+.emoji-reset {
+  display: inline-block;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-text-fill-color: initial;
+  color: #ffffff;
+  filter: drop-shadow(0 4px 14px rgba(244, 114, 182, 0.35));
+}
+
+.gold-glow-text {
+  text-shadow:
+    0 0 18px rgba(246, 213, 142, 0.55),
+    0 0 38px rgba(244, 114, 182, 0.28);
+}
+
+.pink-glow-text {
+  text-shadow:
+    0 0 20px rgba(244, 114, 182, 0.55),
+    0 0 44px rgba(192, 132, 252, 0.28);
+}
+
+.btn-luxury {
+  background: linear-gradient(135deg, #f472b6 0%, #c026d3 52%, #e6a863 100%);
+  background-size: 180% 180%;
+  box-shadow:
+    0 10px 30px -6px rgba(236, 72, 153, 0.55),
+    0 0 0 1px rgba(255, 232, 198, 0.32) inset;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms ease,
+    background-position 320ms ease;
+}
+
+.btn-luxury:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.015);
+  background-position: 100% 50%;
+  box-shadow:
+    0 16px 36px -8px rgba(244, 114, 182, 0.68),
+    0 0 24px rgba(246, 213, 142, 0.32),
+    0 0 0 1px rgba(255, 240, 214, 0.55) inset;
+}
+
+.btn-luxury:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f9dc98 0%, #e5a95e 52%, #f49eb8 100%);
+  background-size: 180% 180%;
+  color: #240928;
+  box-shadow:
+    0 10px 28px -8px rgba(246, 213, 142, 0.5),
+    0 0 0 1px rgba(255, 250, 235, 0.55) inset;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms ease,
+    background-position 320ms ease;
+}
+
+.btn-gold:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.015);
+  background-position: 100% 50%;
+  box-shadow:
+    0 16px 34px -8px rgba(246, 213, 142, 0.68),
+    0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-ghost-luxury {
+  background: rgba(34, 12, 52, 0.78);
+  border: 1px solid rgba(240, 183, 173, 0.35);
+  color: #fdf2f8;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.btn-ghost-luxury:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(246, 213, 142, 0.65);
+  background: rgba(56, 18, 82, 0.88);
+}
+
+.surface-panel {
+  background: rgba(26, 9, 41, 0.78);
+  border: 1px solid rgba(240, 183, 173, 0.22);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.72);
+}
+
+/* Custom animations */
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 220% 50%;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shakeInput {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-8px);
+  }
+  36% {
+    transform: translateX(8px);
+  }
+  54% {
+    transform: translateX(-6px);
+  }
+  72% {
+    transform: translateX(5px);
+  }
+  88% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes wishCaret {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes galleryTiltIdle {
+  0%, 100% {
+    transform: perspective(1100px) rotateY(-4deg) rotateX(1.5deg);
+  }
+  50% {
+    transform: perspective(1100px) rotateY(4deg) rotateX(-1deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+.animate-shake {
+  animation: shakeInput 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-wish-caret {
+  animation: wishCaret 850ms steps(1) infinite;
+}
+
+.gallery-frame-3d {
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 420ms ease;
+}
+
+.gallery-frame-3d:hover {
+  transform: perspective(1100px) rotateY(0deg) rotateX(0deg) translateY(-8px) scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .luxury-gradient-text,
+  .animate-float-slow,
+  .animate-fade-up,
+  .animate-wish-caret {
+    animation: none;
+  }
+}
